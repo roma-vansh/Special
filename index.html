@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My favorite Person </title>
+
+<style>
+@keyframes explode{
+
+    from{
+
+        opacity:1;
+
+        transform:
+        translate(0,0)
+        rotate(0deg)
+        scale(1);
+
+    }
+
+    to{
+
+        opacity:0;
+
+        transform:
+        translate(var(--x),var(--y))
+        rotate(720deg)
+        scale(0);
+
+    }
+
+}
+.shard{
+
+    position:fixed;
+
+    width:12px;
+    height:12px;
+
+    background:white;
+
+    clip-path:polygon(
+        50% 0%,
+        100% 50%,
+        50% 100%,
+        0% 50%
+    );
+
+    animation:explode 1.5s forwards;
+
+    pointer-events:none;
+
+}
+
+#questionButtons{
+    position:relative;
+    height:120px;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+#yesBtn{
+    margin-right:120px;
+}
+
+#noBtn{
+    position:absolute;
+    left:55%;
+    top:0;
+}
+.volume-container{
+
+    margin-top:15px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+#volumeSlider{
+
+    width:180px;
+
+    cursor:pointer;
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+
+
+#background{
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:url("bg_2.png");
+    background-size:cover;
+    background-position:center;
+
+    filter:blur(12px);
+
+    z-index:-1;
+}
+
+
+
+.overlay{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+
+    padding:40px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    color:white;
+
+    width:450px;
+
+    box-shadow:0 0 25px rgba(0,0,0,.3);
+}
+
+
+
+h1{
+    margin-bottom:20px;
+}
+
+.message{
+    margin-top: 0px;
+    font-size:1.8rem;
+    margin-bottom:3px;
+    font-weight: 600;
+}
+.message1{
+    font-size: 1.8rem;
+    margin-bottom: 3px;
+    font-weight: 600;
+}
+.message2{
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+
+button{
+
+    border:none;
+
+    padding:12px 22px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    margin:5px;
+
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+
+
+#player{
+    display:none;
+}
+
+#disc{
+
+    width:220px;
+    height:220px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    animation:spin 30s linear infinite;
+    animation-play-state:paused;
+
+    box-shadow:
+        0 0 20px rgba(255,255,255,.3);
+
+}
+
+
+
+#timer{
+    margin-top:20px;
+    font-size:1.1rem;
+}
+
+
+
+.controls{
+    margin-top:20px;
+}
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+@keyframes popSuccess{
+
+    0%{
+        transform:scale(0);
+        opacity:0;
+    }
+
+    70%{
+        transform:scale(1.2);
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+
+.success{
+    font-weight: 600;
+    font-size:2.2rem;
+
+    color:#ffffff;
+
+    animation:popSuccess .8s ease forwards;
+
+}
+@keyframes songReveal{
+
+    0%{
+        opacity:0;
+        transform:translateY(40px) scale(0.85);
+    }
+
+    60%{
+        opacity:1;
+        transform:translateY(-8px) scale(1.05);
+    }
+
+    100%{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+
+.songReveal{
+    animation:songReveal 1s ease forwards;
+}
+
+</style>
+</head>
+<body>
+
+<div id="background"></div>
+
+<audio id="song">
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+<audio id="yesSound">
+    <source src="transiiton.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="breakSound">
+    <source src="no_1.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="zoopSound">
+    <source src="transiiton.mp3" type="audio/mpeg">
+</audio>
+<audio id="playSound">
+    <source src="yes.mp3" type="audio/mpeg">
+</audio>
+<div class="overlay">
+
+    
+
+    <div id="intro">
+
+    <h1>Are you pyara bachaa?😗</h1>
+
+    <div id="questionButtons">
+
+        <button id="yesBtn">
+            Yes 🥹
+        </button>
+
+        <button id="noBtn">
+            No 😬
+        </button>
+
+    </div>
+
+    </div>
+
+   
+
+
+    <div id="player">
+
+        
+
+        <img src="bg_2.png" id="disc">
+
+        <div id="timer">
+            0:00 / 0:00
+        </div>
+        <div class="volume-container">
+
+         <span>🔊</span>
+
+         <input
+        type="range"
+        id="volumeSlider"
+        min="0"
+        max="100"
+        value="20">
+
+    </div>
+
+        <div class="controls">
+
+            <button id="pauseBtn">
+                ⏸ Pause
+            </button>
+
+            <button id="restartBtn">
+                ↺ Replay
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const song = document.getElementById("song");
+
+const playBtn = document.getElementById("playBtn");
+
+const pauseBtn = document.getElementById("pauseBtn");
+
+const restartBtn = document.getElementById("restartBtn");
+
+const intro = document.getElementById("intro");
+
+const player = document.getElementById("player");
+
+const disc = document.getElementById("disc");
+
+const timer = document.getElementById("timer");
+
+const volumeSlider =
+document.getElementById("volumeSlider");
+song.volume = 0.2;
+
+const yesBtn =
+document.getElementById("yesBtn");
+
+const noBtn =
+document.getElementById("noBtn");
+const yesSound =
+document.getElementById("yesSound");
+
+const breakSound =
+document.getElementById("breakSound");
+
+const zoopSound =
+document.getElementById("zoopSound");
+yesSound.volume = 0.2;
+breakSound.volume = 1;
+zoopSound.volume = 0.2;
+const playSound =
+document.getElementById("playSound");
+playSound.volume = 0.4;
+
+
+
+
+yesBtn.addEventListener("click", () => {
+    yesSound.currentTime = 0;
+    yesSound.play();
+
+    intro.innerHTML = `
+        <div class="success">
+            Pyareee hoo huh 😏
+        </div>
+    `;
+
+    setTimeout(() => {
+        zoopSound.currentTime = 0;
+    zoopSound.play();
+
+        intro.innerHTML = `
+
+    <div class="songReveal">
+
+        <p class="message">
+            Yeee looo Song for my
+        </p>
+
+        <p class="message1">
+            payara bacchaaa
+        </p>
+
+        <p class="message2">
+            🫣❤️
+        </p>
+
+        <button id="playBtn">
+            ▶ Play Song
+        </button>
+
+    </div>
+
+`;
+
+        const playBtn =
+        document.getElementById("playBtn");
+
+        playBtn.addEventListener("click", () => {
+
+    playSound.currentTime = 0;
+    playSound.play();
+
+    intro.style.display = "none";
+
+    player.style.display = "block";
+
+    setTimeout(() => {
+
+        song.play();
+
+        disc.style.animationPlayState = "running";
+
+    }, 300);
+
+});
+
+    },3000);
+
+});
+
+noBtn.addEventListener("click", () => {
+    breakSound.currentTime = 0;
+    breakSound.play();
+
+    const rect = noBtn.getBoundingClientRect();
+
+    for(let i = 0; i < 12; i++){
+
+        const piece =
+        document.createElement("div");
+
+        piece.classList.add("shard");
+
+        piece.style.left =
+            rect.left + rect.width/2 + "px";
+
+        piece.style.top =
+            rect.top + rect.height/2 + "px";
+
+        piece.style.setProperty(
+    "--x",
+    (Math.random()*200 - 100) + "px"
+);
+
+piece.style.setProperty(
+    "--y",
+    (Math.random()*200 - 100) + "px"
+);
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+        piece.remove();
+         },1500);
+
+    }
+
+    noBtn.remove();
+    const msg = document.createElement("p");
+
+msg.innerHTML = "Khaa Jaugaaa 😒";
+
+msg.style.marginTop = "15px";
+msg.style.fontSize = "1.2rem";
+msg.style.fontWeight = "bold";
+
+document
+.getElementById("questionButtons")
+.appendChild(msg);
+
+});
+
+
+pauseBtn.addEventListener("click", () => {
+
+    if(song.paused){
+
+        song.play();
+
+        disc.style.animationPlayState = "running";
+
+        pauseBtn.textContent = "⏸ Pause";
+
+    }
+    else{
+
+        song.pause();
+
+        disc.style.animationPlayState = "paused";
+
+        pauseBtn.textContent = "▶ Resume";
+
+    }
+
+});
+
+
+
+restartBtn.addEventListener("click", () => {
+
+    song.currentTime = 0;
+
+    song.play();
+
+    disc.style.animationPlayState = "running";
+
+    pauseBtn.textContent = "⏸ Pause";
+
+});
+
+volumeSlider.addEventListener("input", () => {
+
+    song.volume = volumeSlider.value / 100;
+
+});
+
+
+
+song.addEventListener("timeupdate", () => {
+
+    const currentMin =
+        Math.floor(song.currentTime / 60);
+
+    const currentSec =
+        Math.floor(song.currentTime % 60)
+        .toString()
+        .padStart(2,'0');
+
+    const totalMin =
+        Math.floor(song.duration / 60);
+
+    const totalSec =
+        Math.floor(song.duration % 60)
+        .toString()
+        .padStart(2,'0');
+
+    timer.textContent =
+        `${currentMin}:${currentSec} / ${totalMin}:${totalSec}`;
+
+});
+
+</script>
+
+</body>
+</html>
